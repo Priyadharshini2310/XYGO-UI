@@ -1,0 +1,49 @@
+.form-bottom p{
+     margin-bottom: 0%;
+     margin-top: 1rem;
+}
+
+.head, .auth-signup-text{
+  // color:rgb(255, 255, 255);
+  font-family:"Times New Roman", Times, serif;
+}
+
+
+.container-reg{
+  // background: linear-gradient(to top right, #1d7ff5, #c0f9e8)
+  background-color: aliceblue;
+}
+
+.reg-input{
+  color: #000000;
+  border-color: white;
+  }
+
+
+  .message-area{
+    position:absolute;
+    min-width: 100%;
+    min-height: 100%;
+    height: 100vh;
+    z-index: 1;
+    opacity:0.6;
+    background: #c2c2c2;
+  }
+
+  .message-card{
+    z-index: 1;
+    max-width: 60%;
+    min-height: 60%;
+    margin-top: 8%;
+    opacity: 1;
+    background-color: white;
+  }
+
+  .message-card-area{
+    z-index: 1;
+    display: flex;
+    min-width: 100%;
+    position: absolute;
+    justify-content: center;
+  }
+

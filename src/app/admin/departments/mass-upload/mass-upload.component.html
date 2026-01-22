@@ -1,0 +1,56 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header" *ngFor="let breadscrum of breadscrums">
+      <!-- breadcrumb -->
+      <app-breadcrumb
+        [title]="breadscrum.title"
+        [items]="breadscrum.items"
+        [active_item]="breadscrum.active"
+      >
+      </app-breadcrumb>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="header row">
+            <div class="col-10">
+              <h2 class="text-uppercase">MASS UPLOAD</h2>
+            </div>
+
+            <div class="col-2 d-flex justify-content-end">
+              <!-- <button
+                class="btn btn-primary p-3"
+                routerLink="/admin/dashboard/menu"
+              >
+                Back
+              </button> -->
+            </div>
+          </div>
+
+          <div class="body my- py-5 text-center">
+            <mat-tab-group dynamicHeight>
+              <mat-tab label="Location">
+                <div class="example-large-box mat-elevation-z4">
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                    <label>Upload File</label>
+                    <app-file-upload formControlName="logo"></app-file-upload>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="User">
+                <div class="example-large-box mat-elevation-z4">
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                    <label>Upload File</label>
+                    <app-file-upload formControlName="logo"></app-file-upload>
+                  </div>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

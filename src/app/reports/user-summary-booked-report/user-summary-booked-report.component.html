@@ -1,0 +1,299 @@
+<section class="content">
+      <div class="content-block">
+            <div class="block-header" *ngFor="let breadscrum of breadscrums">
+                  <!-- breadcrumb -->
+                   <app-breadcrumb
+                    [title]="breadscrum.title"
+                    [items]="breadscrum.items"
+                    [active_item]="breadscrum.active"
+                  >
+                  </app-breadcrumb>
+                </div>
+
+        <div class="row clearfix">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="card">
+              <div class="header row ">
+                <div class="col-10">
+                  <h2 class="text-uppercase">USER SUMMARY BOOKED REPORT</h2>
+                </div>
+
+                <!-- <div class="col-2 d-flex justify-content-end">
+                  <button class="btn btn-primary p-3" routerLink="/admin/dashboard/menu">Back</button>
+                </div> -->
+              </div>
+
+              <div class="body">
+                <form class="register-form m-4" [formGroup]="userSummaryBookedForm">
+                  <div class="row">
+                        <div class="col-3">
+                        <div class="">
+                              <mat-form-field class="example-full-width" appearance="outline">
+                                <mat-label>fromLocation</mat-label>
+                                <input matInput formControlName="fromLocation" required>
+                                <mat-icon matSuffix>location_on</mat-icon>
+                                <mat-error *ngIf="userSummaryBookedForm.get('fromLocation').hasError('required')">
+                             From Location is required
+                                </mat-error>
+                              </mat-form-field>
+                            </div></div>
+                            <div class="col-2">
+                              <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                    <mat-label>Select Users</mat-label>
+                                    <mat-icon matSuffix>person</mat-icon>
+                                    <mat-select formControlName="bookedBy" required>
+                                        <!-- <mat-option *ngFor="let fromLocation of fromLocations" (click)="onSelectFromLocation(fromLocation)"
+                                          [value]="fromLocation">
+                                          {{fromLocation}}
+
+                                        </mat-option> -->
+                                      </mat-select>
+                                  </mat-form-field>
+                             </div>
+
+                       <div class="col-3">
+                        <div class="">
+                              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                                    <mat-label> From Date </mat-label>
+                                    <input  matInput [matDatepicker]="picker1"    formControlName="fromDate"     >
+                                    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker1></mat-datepicker>
+                                    <mat-error *ngIf="userSummaryBookedForm.get('fromDate').hasError('required')">
+                                      Please select date
+                                    </mat-error>
+                                  </mat-form-field>
+                           </div>
+                       </div>
+                       <div class="col-3">
+                        <div class="">
+                              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                                    <mat-label>To Date </mat-label>
+                                    <input  matInput [matDatepicker]="picker2"    formControlName="toDate"     >
+                                    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker2></mat-datepicker>
+                                    <mat-error *ngIf="userSummaryBookedForm.get('toDate').hasError('required')">
+                                      Please select date
+                                    </mat-error>
+                                  </mat-form-field>
+                           </div>
+                       </div>
+                       <div class="col-1 pt-3">
+                        <button class="btn btn-primary btn-resize">Import</button>
+                       </div>
+                  </div>
+            </form>
+
+
+
+                   <button class="btn btn-secondary btn-resize m-2" (click)="exelExport()">Excel</button>
+                  <button class="btn btn-secondary btn-resize m-2" (click)="pdfExport()">PDF</button>
+
+                  <br>
+                  <br>
+                  <div class="table-responsive">
+                        <div class="materialTableHeader">
+                          <div class="row">
+                            <div class="col-8">
+                              <ul class="header-buttons-left ml-0">
+                                <li class="dropdown">
+
+                                </li>
+                                <li class="dropdown m-l-40">
+                                  <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                                  <input placeholder="Search" type="text" #filter class="browser-default search-field"
+                                    aria-label="Search box">
+                                </li>
+
+
+                                <li>
+                                  <div class="export-button m-l-10" [hidden]=!selection.hasValue() matTooltip="DELETE">
+                                    <button mat-mini-fab color="warn" (click)="removeSelectedRows()">
+                                      <mat-icon class="col-white">delete
+                                      </mat-icon>
+                                    </button>
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                            <div class="col-4">
+                              <ul class="header-buttons-left ml-0">
+                              <li>
+                                <div class="export-button m-l-100" matTooltip="REFRESH">
+                                  <button mat-mini-fab color="primary" (click)="refresh()">
+                                    <mat-icon class="col-white">refresh</mat-icon>
+                                  </button>
+                                </div>
+                              </li>
+
+
+                              </ul>
+                            </div>
+
+                          </div>
+                        </div>
+
+
+                        <mat-table #table matTableExporter [dataSource]="dataSource" matSort class="mat-cell"
+                          #exporter="matTableExporter" >
+                          <!-- Checkbox Column -->
+                          <ng-container matColumnDef="select">
+                            <mat-header-cell *matHeaderCellDef [ngClass]="'tbl-col-width-per-6'">
+                              <mat-checkbox (change)="$event ? masterToggle() : null"
+                                [checked]="selection.hasValue() && isAllSelected()"
+                                [indeterminate]="selection.hasValue() && !isAllSelected()" [ngClass]="'tbl-checkbox'">
+                              </mat-checkbox>
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let row" [ngClass]="'tbl-col-width-per-6'">
+                              <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                                [checked]="selection.isSelected(row)" [ngClass]="'tbl-checkbox'">
+                              </mat-checkbox>
+                            </mat-cell>
+                          </ng-container>
+
+
+
+                          <ng-container matColumnDef="bookedUser">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                              <mat-form-field class="table-search" appearance="standard">
+                                <mat-label class="text-dark">Booked User</mat-label>
+                                <input matInput (keyup)="applyFilter($event,'bookedUser')" placeholder="Search bookedUser" #input>
+                            </mat-form-field>
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                              {{row.bookedUser}}</mat-cell>
+                          </ng-container>
+                          <ng-container matColumnDef="from">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                              <mat-form-field class="table-search" appearance="standard">
+                                <mat-label class="text-dark">From</mat-label>
+                                <input matInput (keyup)="applyFilter($event,'from')" placeholder="Search from" #input>
+                            </mat-form-field>
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                              {{row.from}}</mat-cell>
+                          </ng-container>
+                          <ng-container matColumnDef="to">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">To</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'to')" placeholder="Search to" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.to}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="totalLr">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Total Lr</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'totalLr')" placeholder="Search totalLr" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.totalLr}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="totalItemCount">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Total Item Count</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'totalItemCount')" placeholder="Search totalItemCount" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.totalItemCount}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="frightValue">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Fright Value</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'frightValue')" placeholder="Search frightValue" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.frightValue}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="loadingCharges">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Loading Charges</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'loadingCharges')" placeholder="Search loadingCharges" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.loadingCharges}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="fuelCharges">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Fuel Charges</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'fuelCharges')" placeholder="Search fuelCharges" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.fuelCharges}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="bookingDiscount">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Booking Discount</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'bookingDiscount')" placeholder="Search bookingDiscount" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.bookingDiscount}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="paid">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Paid</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'paid')" placeholder="Search paid" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.paid}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="toPay">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">To Pay</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'toPay')" placeholder="Search toPay" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.toPay}}</mat-cell>
+                            </ng-container>
+                            <ng-container matColumnDef="totalAmount">
+                              <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                                <mat-form-field class="table-search" appearance="standard">
+                                  <mat-label class="text-dark">Total Amount</mat-label>
+                                  <input matInput (keyup)="applyFilter($event,'totalAmount')" placeholder="Search totalAmount" #input>
+                              </mat-form-field>
+                              </mat-header-cell>
+                              <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                {{row.totalAmount}}</mat-cell>
+                            </ng-container>
+
+                          <!-- actions -->
+
+                          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                        </mat-table>
+
+                        <div *ngIf="!data" class="no-results"
+                          [style.display]="dataSource.renderedData.length == 0 ? '' : 'none'">
+                          No results
+                        </div>
+                        <mat-paginator #paginator [length]="dataSource.filteredData.length" [pageIndex]="0" [pageSize]="10"
+                          [pageSizeOptions]="[5, 10, 25]">
+                        </mat-paginator>
+                      </div>
+
+
+
+
+                 </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

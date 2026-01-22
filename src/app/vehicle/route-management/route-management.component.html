@@ -1,0 +1,247 @@
+
+
+<section class="content">
+    <div class="content-block">
+      <div class="block-header" *ngFor="let breadscrum of breadscrums">
+        <!-- breadcrumb -->
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+  
+      <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="header row">
+              <div class="col-10">
+                <h2 class="text-uppercase">Route Management</h2>
+              </div>
+  
+              <div class="col-2 d-flex justify-content-end">
+               
+              </div>
+            </div>
+  
+            <div class="body">
+              <!-- <div class="row"> -->
+              <button class="btn btn-secondary btn-resize m-2" (click)="exelExport()">
+                Excel
+              </button>
+              <button class="btn btn-secondary btn-resize m-2" (click)="pdfExport()">
+                PDF
+              </button>
+              <!-- </div> -->
+              <br />
+              <br />
+              <div class="table-responsive">
+                <div class="materialTableHeader">
+                  <div class="row">
+                    <div class="col-8">
+                      <ul class="header-buttons-left ml-0">
+                        <li class="dropdown"></li>
+                        <li class="dropdown m-l-40">
+                          <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                          <input placeholder="Search" type="text" #filter class="browser-default search-field"
+                            aria-label="Search box" />
+                        </li>
+  
+                        <li>
+                          <div class="export-button m-l-10" [hidden]="!selection.hasValue()" matTooltip="DELETE">
+                            <button mat-mini-fab color="warn" (click)="removeSelectedRows()">
+                              <mat-icon class="col-white">delete </mat-icon>
+                            </button>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="col-4">
+                      <ul class="header-buttons-left ml-0">
+                        <li>
+                          <div class="export-button m-l-100" matTooltip="REFRESH">
+                            <button mat-mini-fab color="primary" (click)="refresh()">
+                              <mat-icon class="col-white">refresh</mat-icon>
+                            </button>
+                          </div>
+                        </li>
+  
+                        <li>
+                          <div class="export-button m-l-100" matTooltip="ADD">
+                            <button mat-mini-fab color="primary" (click)="addNew()">
+                              <mat-icon class="col-white">add</mat-icon>
+                            </button>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+  
+                <mat-table #table matTableExporter [dataSource]="dataSource" matSort class="mat-cell"
+                  #exporter="matTableExporter" [hiddenColumns]="[6]">
+                  <!-- Checkbox Column -->
+                  <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef [ngClass]="'tbl-col-width-per-6'">
+                      <mat-checkbox (change)="$event ? masterToggle() : null"
+                        [checked]="selection.hasValue() && isAllSelected()"
+                        [indeterminate]="selection.hasValue() && !isAllSelected()" [ngClass]="'tbl-checkbox'">
+                      </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" [ngClass]="'tbl-col-width-per-6'">
+                      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                        [checked]="selection.isSelected(row)" [ngClass]="'tbl-checkbox'">
+                      </mat-checkbox>
+                    </mat-cell>
+                  </ng-container>
+  
+                   <ng-container matColumnDef="vehicleType">
+  
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Vehicle Type</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'vehicleType')" placeholder="Search Code" #input>
+                      </mat-form-field>
+                      <!-- Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.vehicleType}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="routeName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Route Name</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'routeName')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.routeName}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="startingLocation">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Starting Location</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'startingLocation')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.startingLocation}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="destination">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Destination</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'destination')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.destination}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="distance">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Distance</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'distance')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.distance}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="duration">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Duration</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'duration')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.duration}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="frequency">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Frequency</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'frequency')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.frequency}}</mat-cell>
+                  </ng-container>
+  
+                  <ng-container matColumnDef="driver">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Driver</mat-label>
+                        <input type="number" matInput (keyup)="applyFilter($event,'driver')" placeholder="Search Value"
+                          #input>
+                      </mat-form-field>
+                      <!-- Location Code -->
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)"
+                      style="justify-content: center">
+                      {{row.driver}}</mat-cell>
+                  </ng-container>
+  
+                 <!-- actions -->
+                  <ng-container matColumnDef="actions">
+                    <mat-header-cell *matHeaderCellDef
+                      style="justify-content: center;opacity: 1;color: black;">Actions</mat-header-cell>
+                    <mat-cell *matCellDef="let row; let i = index" class="pr-0" style="justify-content: center">
+                      <button mat-icon-button (click)="$event.stopPropagation()" (click)="editCall(row)"
+                        class="tbl-action-btn mx-2">
+                        <i class="material-icons icon_blue" style="color: blue">edit_note</i>
+                      </button>
+                      <button mat-icon-button (click)="$event.stopPropagation()" (click)="deleteItem(row)"
+                        class="tbl-action-btn mx-2">
+                        <i class="material-icons" style="color: red">delete_outline</i>
+                      </button>
+                    </mat-cell>
+                  </ng-container>
+  
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  
+  
+  
+                  <mat-footer-row>
+                    <mat-row>
+                      <th><input type="text" placeholder="Search ID" name="search-id" /></th>
+                      <th><input type="text" placeholder="Search first name" name="search-first-name" /></th>
+                      <th><input type="text" placeholder="Search last name" name="search-last-name" /></th>
+                    </mat-row>
+                  </mat-footer-row>
+  
+                </mat-table>
+  
+               <mat-paginator #paginator [length]="" [pageIndex]="0" [pageSize]="10"
+                  [pageSizeOptions]="[5, 10, 25]">
+                </mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

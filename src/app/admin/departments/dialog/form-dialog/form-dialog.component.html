@@ -1,0 +1,744 @@
+
+
+<div class="addContainer">
+  <div class="modalHeader">
+    <div class="editRowModal">
+      <div class="modalHeader clearfix">
+        <div class="modal-about">
+          <div class="font-weight-bold p-t-5 font-17">
+            {{dialogTitle}}</div>
+        </div>
+      </div>
+    </div>
+    <button mat-icon-button (click)="dialogRef.close()" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div mat-dialog-content>
+
+    <!-- Add location Form -->
+    <form class="register-form m-4" [formGroup]="addLocation" (ngSubmit)="submit" [hidden]="addLocationForm">
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addLocation.get('location').hasError('required')">
+              Location is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Code</mat-label>
+            <input matInput formControlName="id" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addLocation.get('id').hasError('required')">
+              ID is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Location Code</mat-label>
+            <input matInput formControlName="locationCode" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addLocation.get('locationCode').hasError('required')">
+              Location Code is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Address</mat-label>
+            <input matInput formControlName="address" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addLocation.get('address').hasError('required')">
+              Address is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Unload Charge</mat-label>
+            <input matInput formControlName="uploadingCharge" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addLocation.get('uploadingCharge').hasError('required')">
+              Unload Charge is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row"> </div>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+          <div class="example-button-row">
+            <button mat-raised-button color="primary" [type]="submit" [disabled]="!addLocation.valid"
+              [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+            <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+     <!-- Add Pay type Form -->
+     <form class="register-form m-4" [formGroup]="addPayType" (ngSubmit)="submit" [hidden]="addPayTypeForm">
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Payment Type</mat-label>
+            <input matInput formControlName="paymentType" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addPayType.get('paymentType').hasError('required')">
+              Payment Type is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="description" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addPayType.get('description').hasError('required')">
+              description is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+      </div>
+      <div class="row"> </div>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+          <div class="example-button-row">
+            <button mat-raised-button color="primary" [type]="submit" [disabled]="!addPayType.valid"
+              [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+            <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+     <!-- Add Vehicle Details Form -->
+     <form class="register-form m-4" [formGroup]="addVehicleDetails" (ngSubmit)="submit" [hidden]="addVehicleDetailsForm">
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Vehicle No</mat-label>
+            <input matInput formControlName="vehicle" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addVehicleDetails.get('vehicle').hasError('required')">
+              Vehicle No is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="details" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addVehicleDetails.get('details').hasError('required')">
+              description is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+      </div>
+      <div class="row"> </div>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+          <div class="example-button-row">
+            <button mat-raised-button color="primary" [type]="submit" [disabled]="!addVehicleDetails.valid"
+              [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+            <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+     <!-- Add Manage User Details Form -->
+     <form class="register-form m-4" [formGroup]="addUserDetails" (ngSubmit)="submit" [hidden]="addUserDetailsForm">
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>User Id</mat-label>
+            <input matInput formControlName="userId" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('userId').hasError('required')">
+              User Id is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('name').hasError('required')">
+              Name is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('email').hasError('required')">
+              Email is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Password</mat-label>
+            <input type="password" matInput formControlName="password" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('password').hasError('required')">
+              Password is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Mobile No</mat-label>
+            <input matInput formControlName="phonenumber" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('phonenumber').hasError('required')">
+              Mobile No is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3 " appearance="fill">
+            <mat-label>Select Location</mat-label>
+            <mat-icon matSuffix>flag</mat-icon>
+            <mat-select formControlName="location.location">
+              <mat-option *ngFor="let location of locations" (click)="onSelectLocation(location)"
+                [value]="location.location">
+                {{location.location}}
+              </mat-option>
+              <mat-error *ngIf="addUserDetails.get('location').hasError('required')">
+                Location is required
+              </mat-error>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Role</mat-label>
+            <input matInput [readonly]="true" formControlName="role" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="addUserDetails.get('role').hasError('required')">
+              Role is required
+            </mat-error>
+          </mat-form-field>
+        </div> -->
+
+
+      </div>
+      <div class="row"> </div>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+          <div class="example-button-row">
+            <button mat-raised-button color="primary" [type]="submit" [disabled]="!addUserDetails.valid"
+              [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+            <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+
+
+        <!-- Add Manage Driver Details Form -->
+        <form class="register-form m-4" [formGroup]="manageDriverDetails" (ngSubmit)="submit" [hidden]="manageDriverDetailsForm">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="driverName" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageDriverDetails.get('driverName').hasError('required')">
+                  Name is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>License Number</mat-label>
+                <input matInput formControlName="driverLicenseNumber" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageDriverDetails.get('driverLicenseNumber').hasError('required')">
+                 License Number is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="driverContactNumber" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageDriverDetails.get('driverContactNumber').hasError('required')">
+                  Phone Number is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Address</mat-label>
+                <input matInput formControlName="driverAddress" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageDriverDetails.get('driverAddress').hasError('required')">
+                  Address is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!manageDriverDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+         <!-- Add Load Incharge Details Form -->
+         <form class="register-form m-4" [formGroup]="loadInchargeDetails" (ngSubmit)="submit" [hidden]="loadInchargeDetailsForm">
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="loadInchargeDetails.get('name').hasError('required')">
+                  Name is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!loadInchargeDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+          <!-- Add Booked User Details Form -->
+          <form class="register-form m-4" [formGroup]="bookedUserDetails" (ngSubmit)="submit" [hidden]="bookedUserDetailsForm">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2" >
+                <mat-form-field class="example-full-width mb-3" appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <input matInput formControlName="name" required >
+                  <mat-icon matSuffix>face</mat-icon>
+                  <mat-error *ngIf="bookedUserDetails.get('name').hasError('required')">
+                    Name is required
+                  </mat-error>
+                </mat-form-field>
+              </div>
+
+
+            </div>
+            <div class="row"> </div>
+            <div class="row">
+              <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                <div class="example-button-row">
+                  <button mat-raised-button color="primary" [type]="submit" [disabled]="!bookedUserDetails.valid"
+                    [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                  <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+
+        <!-- Add Connection Point Details Form -->
+        <form class="register-form m-4" [formGroup]="connectionPointDetails" (ngSubmit)="submit" [hidden]="connectionPointDetailsForm">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>From Location</mat-label>
+                <input matInput formControlName="fromLocation" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="connectionPointDetails.get('fromLocation').hasError('required')">
+                  From Location is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>To Location</mat-label>
+                <input matInput formControlName="toLocation" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="connectionPointDetails.get('toLocation').hasError('required')">
+                  To Location is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Check Point</mat-label>
+                <input matInput formControlName="checkPoint" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="connectionPointDetails.get('checkPoint').hasError('required')">
+                  Check Point is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!connectionPointDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+   <!-- Add Expense SubCategory Details Form -->
+        <form class="register-form m-4" [formGroup]="expenseSubCategoryDetails" (ngSubmit)="submit" [hidden]="expenseSubCategoryDetailsForm">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Sub Category</mat-label>
+                <input matInput formControlName="subCategory" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseSubCategoryDetails.get('subCategory').hasError('required')">
+                  Sub Category is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseSubCategoryDetails.get('description').hasError('required')">
+                  Description is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+
+
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!expenseSubCategoryDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+
+   <!-- Add Expense Category Details Form -->
+        <form class="register-form m-4" [formGroup]="expenseCategoryDetails" (ngSubmit)="submit" [hidden]="expenseCategoryDetailsForm">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Category</mat-label>
+                <input matInput formControlName="category" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseCategoryDetails.get('category').hasError('required')">
+                   Category is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseCategoryDetails.get('description').hasError('required')">
+                  Description is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!expenseCategoryDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+         <!-- Add Expense Details Form -->
+         <form class="register-form m-4" [formGroup]="expenseDetails" (ngSubmit)="submit" [hidden]="expenseDetailsForm">
+          <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Expense Branch</mat-label>
+                <input matInput formControlName="expenseBranch" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseDetails.get('expenseBranch').hasError('required')">
+                  Expense Branch is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                <mat-label>Expense Category</mat-label>
+                <mat-icon matSuffix>flag</mat-icon>
+                <mat-select formControlName="expenseCategory.category">
+                  <mat-option *ngFor="let expenseCategory of expenseCategories" (click)="onSelectExpenseCategory(expenseCategory)"
+                    [value]="expenseCategory">
+                    {{expenseCategory.category}}
+                  </mat-option>
+                  <mat-error *ngIf="expenseDetails.get('expenseCategory').hasError('required')">
+                    Expense Category is required
+                  </mat-error>
+                </mat-select>
+              </mat-form-field>
+              </div>
+
+              <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+                <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                  <mat-label>Expense SubCategory</mat-label>
+                  <mat-icon matSuffix>flag</mat-icon>
+                  <mat-select formControlName="expenseSubCategory.subCategory">
+                    <mat-option *ngFor="let expenseSubCategory of expenseSubCategories" (click)="onSelectExpenseSubCategory(expenseSubCategory)"
+                      [value]="expenseSubCategory">
+                      {{expenseSubCategory.subCategory}}
+                    </mat-option>
+                    <mat-error *ngIf="expenseDetails.get('expenseSubCategory').hasError('required')">
+                      Expense Category is required
+                    </mat-error>
+                  </mat-select>
+                </mat-form-field>
+                </div>
+
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Expense Number</mat-label>
+                <input matInput formControlName="expenseNumber" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseDetails.get('expenseNumber').hasError('required')">
+                  Expense Number is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Amount</mat-label>
+                <input matInput formControlName="amount" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseDetails.get('amount').hasError('required')">
+                   Amount is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Payment Mode</mat-label>
+                <input matInput formControlName="paymentMode" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseDetails.get('paymentMode').hasError('required')">
+                  Payment Mode is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="expenseDetails.get('description').hasError('required')">
+                  Description is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!expenseDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+<!--  Manage Charges Form -->
+
+        <form class="register-form m-4" [formGroup]="manageChargesDetails" (ngSubmit)="submit" [hidden]="manageChargesDetailsForm">
+          <div class="row">
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                <mat-label>From Location</mat-label>
+                <mat-icon matSuffix>flag</mat-icon>
+                <mat-select formControlName="fromLocation">
+                  <mat-option *ngFor="let location of locations" (click)="onSelectLocation(location)"
+                [value]="location.location">
+                {{location.location}}
+              </mat-option>
+                  <mat-error *ngIf="manageChargesDetails.get('fromLocation').hasError('required')">
+                    from location is required
+                  </mat-error>
+                </mat-select>
+              </mat-form-field>
+              </div>
+
+              <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+                <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                  <mat-label>To Location</mat-label>
+                  <mat-icon matSuffix>flag</mat-icon>
+                  <mat-select formControlName="toLocation">
+                    <mat-option *ngFor="let location of locations" (click)="onSelectLocation(location)"
+                    [value]="location.location">
+                    {{location.location}}
+                  </mat-option>
+                    <mat-error *ngIf="manageChargesDetails.get('toLocation').hasError('required')">
+                      to location is required
+                    </mat-error>
+                  </mat-select>
+                </mat-form-field>
+                </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Freight</mat-label>
+                <input matInput formControlName="freight" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageChargesDetails.get('freight').hasError('required')">
+                   Freight is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Loading</mat-label>
+                <input matInput formControlName="loading" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageChargesDetails.get('loading').hasError('required')">
+                  Loading is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+              <mat-form-field class="example-full-width mb-3" appearance="outline">
+                <mat-label>Fuel</mat-label>
+                <input matInput formControlName="fuel" required >
+                <mat-icon matSuffix>face</mat-icon>
+                <mat-error *ngIf="manageChargesDetails.get('fuel').hasError('required')">
+                  Fuel is required
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+          </div>
+          <div class="row"> </div>
+          <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+              <div class="example-button-row">
+                <button mat-raised-button color="primary" [type]="submit" [disabled]="!manageChargesDetails.valid"
+                  [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+                <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+            <!-- Add Manage Customer Details Form -->
+     <form class="register-form m-4" [formGroup]="manageCustomerDetails" (ngSubmit)="submit" [hidden]="manageCustomerDetailsForm">
+      <div class="row">
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="custName" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="manageCustomerDetails.get('custName').hasError('required')">
+              Name is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Phone No</mat-label>
+            <input matInput formControlName="phoneNumber" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="manageCustomerDetails.get('phoneNumber').hasError('required')">
+              Phone No is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Discount Amount</mat-label>
+            <input matInput formControlName="discount" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="manageCustomerDetails.get('discount').hasError('required')">
+              Discount Amount is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2" >
+          <mat-form-field class="example-full-width mb-3" appearance="outline">
+            <mat-label>Customer Type</mat-label>
+            <input matInput formControlName="customerType" required >
+            <mat-icon matSuffix>face</mat-icon>
+            <mat-error *ngIf="manageCustomerDetails.get('customerType').hasError('required')">
+              Customer Type is required
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+
+      </div>
+      <div class="row"> </div>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+          <div class="example-button-row">
+            <button mat-raised-button color="primary" [type]="submit" [disabled]="!manageCustomerDetails.valid"
+              [mat-dialog-close]="1" (click)="confirmAdd()">{{buttonTitle}}</button>
+            <button mat-raised-button color="warn" (click)="onNoClick()" tabindex="-1">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</div>

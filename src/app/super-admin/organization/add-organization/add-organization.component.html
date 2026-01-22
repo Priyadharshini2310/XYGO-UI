@@ -1,0 +1,270 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header" *ngFor="let breadscrum of breadscrums">
+      <!-- breadcrumb -->
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+      </app-breadcrumb>
+    </div>
+
+     <div [hidden]="hideForm">
+    <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="header">
+            <h2>Setup Organization</h2>
+          </div>
+
+          <div class="body">
+            <form class="register-form m-4" [formGroup]="Org" >
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Organization Name</mat-label>
+                    <input matInput formControlName="orgName" required>
+                    <mat-icon matSuffix>face</mat-icon>
+                    <mat-error *ngIf="Org.get('orgName').hasError('required')">
+                      Organization Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <label id="example-radio-group-label" style="
+                  font-size: 20px;
+                  ">Pick your Registration method</label>
+                  <mat-radio-group
+                    aria-labelledby="example-radio-group-label"
+                    class="example-radio-group"
+
+                    >
+                    <mat-radio-button class="example-radio-button" (change)="handleChange(seaction)"
+                     *ngFor="let seaction of seactions" [value]="seaction" [checked]="seaction === radioChecked">
+                      {{seaction}}
+                    </mat-radio-button>
+                  </mat-radio-group>
+                <div *ngIf="error" class="error mb-0">{{error}}</div>
+                </div>
+              </div>
+              <div class="row" [hidden]="gstHide">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>GST Number</mat-label>
+                    <input matInput formControlName="gstNumber" >
+                    <mat-icon matSuffix>info</mat-icon>
+                    <mat-error *ngIf="Org.get('gstNumber').hasError('required')">
+                      Please enter a GST Number
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row" [hidden]="tinHide">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>TIN Number</mat-label>
+                    <input matInput formControlName="tinNumber" >
+                    <mat-icon matSuffix>info</mat-icon>
+                    <mat-error *ngIf="Org.get('tinNumber').hasError('required')">
+                      Please enter TIN Number
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row" [hidden]="nroHide">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Aadhar Number</mat-label>
+                    <input matInput formControlName="aadharNumber" >
+                    <mat-icon matSuffix>info</mat-icon>
+                    <mat-error *ngIf="Org.get('aadharNumber').hasError('required')">
+                      Please enter a Aadhar Number
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Contact Number</mat-label>
+                    <input matInput formControlName="contactNumber" required>
+                    <mat-icon matSuffix>phone</mat-icon>
+                    <mat-error *ngIf="Org.get('contactNumber').hasError('required')">
+                      Contact Number is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>PAN Number</mat-label>
+                    <input matInput formControlName="panNumber" required>
+                    <mat-icon matSuffix>fact_check</mat-icon>
+                    <mat-error *ngIf="Org.get('panNumber').hasError('required')">
+                      PAN Number is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div *ngIf="loading" class="tbl-spinner">
+
+                <mat-progress-spinner color="primary" [diameter]="90" mode="indeterminate">
+                </mat-progress-spinner>
+              </div>
+              <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                <label>Upload Logo</label>
+                <app-file-upload formControlName="logo"></app-file-upload>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput formControlName="registerMobileNumber" placeholder="Registered mobile number" required>
+                    <mat-icon matSuffix>phone</mat-icon>
+                    <mat-error *ngIf="Org.get('registerMobileNumber').hasError('required') || Org.get('registerMobileNumber').touched">
+                      Please enter a valid email address
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="registerEmailId" placeholder="Registered Email" required>
+                    <mat-icon matSuffix>email</mat-icon>
+                    <mat-error *ngIf="Org.get('registerEmailId').hasError('required') || Org.get('registerEmailId').touched">
+                      Please enter a valid email address
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div></form>
+
+
+              <form class="register-form m-4" [formGroup]="Orgform2">
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>DoorNo/Street </mat-label>
+                    <input matInput formControlName="street" required>
+                    <mat-icon matSuffix>place</mat-icon>
+                    <mat-error *ngIf="Orgform2.get('street').hasError('required')">
+                      Organization Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Locality</mat-label>
+                    <input matInput formControlName="area" required>
+                    <mat-icon matSuffix>place</mat-icon>
+                    <mat-error *ngIf="Orgform2.get('area').hasError('required')">
+                      Organization Name is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-6">
+                    <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                      <mat-label>Slect Your Country</mat-label>
+                      <mat-icon matSuffix>flag</mat-icon>
+                      <mat-select formControlName="country">
+                        <div *ngIf="countryspinner" class="tbl-spinner">
+                          <mat-progress-spinner color="accent" diameter="20" class="loading">
+                          </mat-progress-spinner>
+                        </div>
+                        <mat-option *ngFor="let countries of country" (click)="onSelectCountry(countries)"
+                          [value]="countries.countryName">
+                          {{countries.countryName}}
+
+                        </mat-option>
+                      </mat-select>
+
+
+                    </mat-form-field>
+                  </div>
+                  <div class="col-6">
+                    <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                      <mat-label>Slect Your state</mat-label>
+                      <mat-icon matSuffix>flag</mat-icon>
+                      <mat-select formControlName="stateName">
+                        <div *ngIf="countryspinner" class="tbl-spinner">
+                          <mat-progress-spinner color="accent" diameter="20" class="loading">
+                          </mat-progress-spinner>
+                        </div>
+                        <mat-option *ngFor="let states of state" (click)="onSelectState(states)"
+                          [value]="states.stateName">
+                          {{states.stateName}}
+
+                        </mat-option>
+                      </mat-select>
+
+
+                    </mat-form-field>
+                  </div>
+
+              </div>
+              <div class="row">
+                <div class="col-6">
+                  <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                    <mat-label>Slect Your District</mat-label>
+                    <mat-icon matSuffix>flag</mat-icon>
+                    <mat-select formControlName="district">
+                      <div *ngIf="countryspinner" class="tbl-spinner">
+                        <mat-progress-spinner color="accent" diameter="20" class="loading">
+                        </mat-progress-spinner>
+                      </div>
+                      <mat-option *ngFor="let districts of district" (click)="onSelectDistrict(districts)"
+                        [value]="districts.districtName">
+                        {{districts.districtName}}
+
+                      </mat-option>
+                    </mat-select>
+
+
+                  </mat-form-field>
+                </div>
+
+                <div class="col-6">
+                  <mat-form-field class="example-full-width mb-3" appearance="fill">
+                    <mat-label>Pin Code</mat-label>
+                    <mat-icon matSuffix>pincode</mat-icon>
+                    <mat-select formControlName="pincode">
+                      <div *ngIf="countryspinner" class="tbl-spinner">
+                        <mat-progress-spinner color="accent" diameter="20" class="loading">
+                        </mat-progress-spinner>
+                      </div>
+
+                      <mat-option *ngFor="let pincodes of pincode" (click)="onSelectPincode(pincodes)"
+                        [value]="pincodes.pincode">
+                        {{pincodes.pincode}}
+
+                      </mat-option>
+                    </mat-select>
+
+                  </mat-form-field>
+                </div>
+
+              </div>
+
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <mat-checkbox class="example-margin" formControlName="termcondition">
+                    The above informations are well checked.
+                  </mat-checkbox>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                  <button [disabled]="!Org.valid || !Orgform2.valid" class="btn-space" mat-raised-button color="primary" (click)="onRegister()">Submit</button>
+                  <button type="reset" mat-button>Cancel</button>
+
+                </div>
+              </div>
+            </form>
+           </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>

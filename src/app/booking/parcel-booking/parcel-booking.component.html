@@ -1,0 +1,422 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header" *ngFor="let breadscrum of breadscrums">
+      <!-- breadcrumb -->
+      <app-breadcrumb
+        [title]="breadscrum.title"
+        [items]="breadscrum.items"
+        [active_item]="breadscrum.active"
+      >
+      </app-breadcrumb>
+    </div>
+
+    <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="header row ">
+            <div class="col-7">
+            <h2 class="text-uppercase">Parcel Booking</h2>
+            </div>
+
+            <div class="col-5 d-flex justify-content-end">
+              <form class="parcel-booking-form row m-4" [formGroup]="lrForm" >
+                <div class="col-9 d-flex justify-content-end">
+              <mat-form-field class="example-full-width mb-0" appearance="outline">
+                <mat-label>LR Number</mat-label>
+                <input matInput placeholder="Type Lr Number to Search" formControlName="lrNumber" (change)="searchLR(lrForm)" >
+                <mat-icon matSuffix>search</mat-icon>
+              </mat-form-field>
+                </div>
+                <div class="col-3 d-flex justify-content-end">
+                <button class="btn btn-primary btn-resize mt-3">Search</button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+
+          <div class="body">
+            <form class="parcel-booking-form m-4" [formGroup]="bookingForm" >
+              <div class="row">
+                <div class="col-4">
+                  <div class="">
+                    <mat-form-field class="example-full-width mt" appearance="outline">
+                      <mat-label>select From Locations</mat-label>
+                      <mat-icon matSuffix> location_on</mat-icon>
+                      <mat-select formControlName="fromLocation.location">
+                        <mat-option *ngFor="let fromLocation of locations" (click)="onSelectFromLocation(fromLocation)"
+                          [value]="fromLocation.location">
+                          {{fromLocation.location}}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width mt-1" appearance="outline">
+                      <mat-label>select To Locations</mat-label>
+                       <mat-icon matSuffix> location_on</mat-icon>
+                      <mat-select formControlName="toLocation.location">
+                        <mat-option *ngFor="let toLocation of locations" (click)="onSelectToLocation(toLocation)"
+                          [value]="toLocation.location">
+                          {{toLocation.location}}
+
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>From Phone Number</mat-label>
+                      <input matInput formControlName="from_phone" (ngModelChange)="getDataByPhoneNo($event)" [pattern]="'[6789][0-9]{9}'" >
+                      <mat-icon matSuffix>phone</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('from_phone').hasError('required')">
+                        Phone Number is required
+                      </mat-error>
+                      <mat-error *ngIf="bookingForm.get('from_phone').hasError('pattern')">
+                       Enter Valid Number
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>From Name</mat-label>
+                      <input matInput formControlName="fromName" >
+                      <mat-icon matSuffix>face</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('fromName').hasError('required')">
+                        From Name is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>No of items</mat-label>
+                      <input type="number" matInput formControlName="item_count" (ngModelChange)="onChangeNoItems($event)" [pattern]="'[0-9]{1,2}'" >
+                       <mat-icon matSuffix>collections</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('item_count').hasError('required')">
+                        Items count is required
+                      </mat-error>
+                      <mat-error *ngIf="bookingForm.get('item_count').hasError('pattern')">
+                        Max Item Count is 99
+                       </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Weight in KG</mat-label>
+                      <input type="number" matInput formControlName="weight" >
+                      <mat-icon matSuffix>info</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('weight').hasError('required')">
+                        Weight is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="col-4">
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>select Freight</mat-label>
+                        <i class="fas fa-rupee-sign"  matSuffix></i>
+                        <mat-select formControlName="freight_status">
+                          <mat-option *ngFor="let frieght of Charges" (click)="onSelectFrieghtCharge(frieght)"
+                            [value]="frieght">
+                            {{frieght}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Freight</mat-label>
+                        <input matInput [readonly]="true" formControlName="freightvalue" >
+                        <i class="fas fa-rupee-sign" matSuffix></i>
+                        <mat-error *ngIf="bookingForm.get('freightvalue').hasError('required')">
+                          Freight is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>select Loading Charge</mat-label>
+                        <i class="fas fa-rupee-sign"  matSuffix></i>
+                        <mat-select [disabled]="true" formControlName="loadingchargespay">
+                          <mat-option *ngFor="let loadingCharge of Charges" (click)="onSelectLoadingCharge(loadingCharge)"
+                            [value]="loadingCharge">
+                            {{loadingCharge}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Loading Charge</mat-label>
+                        <input matInput [readonly]="true" formControlName="loadingcharges" >
+                         <i class="fas fa-rupee-sign"  matSuffix></i>
+                        <mat-error *ngIf="bookingForm.get('loadingcharges').hasError('required')">
+                          Loading Charge is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>select Loading Charge</mat-label>
+                        <i class="fas fa-rupee-sign"  matSuffix></i>
+                        <mat-select [disabled]="true" formControlName="doorpickchargespay">
+                          <mat-option *ngFor="let fuelCharge of Charges" (click)="onSelectfuelCharge(fuelCharge)"
+                            [value]="fuelCharge">
+                            {{fuelCharge}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Fuel Charge</mat-label>
+                        <input matInput [readonly]="true" formControlName="doorpickcharges" >
+                       <mat-icon matSuffix>local_gas_station</mat-icon>
+                        <mat-error *ngIf="bookingForm.get('doorpickcharges').hasError('required')">
+                          Fuel Charge is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Booking Discount</mat-label>
+                      <input matInput [readonly]="true" formControlName="discount" >
+                      <mat-icon matSuffix>bookmark</mat-icon>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Total</mat-label>
+                      <i class="fas fa-rupee-sign" matSuffix></i>
+                      <input matInput [readonly]="true" formControlName="total" >
+                     <mat-icon matSuffix>viewlist</mat-icon>
+                    </mat-form-field>
+                  </div>
+
+                  <div [hidden]="hidePaytype">
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>select Payment Type</mat-label>
+                        <mat-icon matSuffix>payment</mat-icon>
+                        <mat-select formControlName="selectPaymentType">
+                          <mat-option *ngFor="let payType of payTypes" (click)="onSelectPaymentType(payType)"
+                            [value]="payType.paymentType">
+                            {{payType.paymentType}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Payment Type</mat-label>
+                        <input matInput [readonly]="disable" formControlName="paymentType" (ngModelChange)="onChangePayType($event)" >
+                          <mat-icon matSuffix>payment </mat-icon>
+                        <mat-error *ngIf="bookingForm.get('paymentType').hasError('required')">
+                          Payment Type is required
+                        </mat-error>
+                      </mat-form-field>
+                      <mat-error [hidden]="error">
+                        Enter Valid Amount
+                       </mat-error>
+                    </div>
+                  </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Comment</mat-label>
+                      <input matInput formControlName="comments">
+                      <mat-icon matSuffix>info</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('comments').hasError('required')">
+                        Payment Type is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Balance Amount</mat-label>
+                      <input matInput [readonly]="true" formControlName="refund" >
+                      <i class="fas fa-rupee-sign"  matSuffix></i>
+                      <mat-error *ngIf="bookingForm.get('refund').hasError('required')">
+                        Payment Type is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  </div>
+                </div>
+
+
+                <div class="col-4">
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Date</mat-label>
+                      <input matInput [readonly]="true" formControlName="bookedOn" >
+                      <mat-icon matSuffix>date_range</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('bookedOn').hasError('required')">
+                        Date is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>To Phone Number</mat-label>
+                      <input matInput formControlName="to_phone" [pattern]="'[6789][0-9]{9}'" >
+                       <mat-icon matSuffix>phone</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('to_phone').hasError('required')">
+                        To Phone Number is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>To Name</mat-label>
+                      <input matInput formControlName="toName" >
+                      <mat-icon matSuffix>face</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('toName').hasError('required')">
+                        To Name is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Remarks</mat-label>
+                      <input matInput formControlName="remarks" >
+                      <mat-icon matSuffix>info</mat-icon>
+                      <mat-error *ngIf="bookingForm.get('remarks').hasError('required')">
+                        Remarks is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Value</mat-label>
+                      <input type="number" matInput formControlName="fromValue" >
+                       <i class="fas fa-rupee-sign" matSuffix></i>
+                      <mat-error *ngIf="bookingForm.get('fromValue').hasError('required')">
+                        Value is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="">
+                  <mat-radio-group
+                  aria-labelledby="example-radio-group-label"
+                  class="example-radio-group"
+                  >
+                  <mat-radio-button class="example-radio-button" (change)="billing(section)"
+                   *ngFor="let section of sections" [value]="section" [checked]="section === radioChecked">
+                    {{section}}
+                  </mat-radio-button>
+                </mat-radio-group>
+                </div>
+
+                <div [hidden]="hideBilling">
+                <div class="">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Cons INV No</mat-label>
+                    <input matInput formControlName="invNo" >
+                    <mat-icon matSuffix>phone</mat-icon>
+                    <mat-error *ngIf="bookingForm.get('invNo').hasError('required')">
+                      INV No is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Bill Value</mat-label>
+                    <input matInput formControlName="billValue" >
+                    <mat-icon matSuffix>confirmation_number</mat-icon>
+                    <mat-error *ngIf="bookingForm.get('billValue').hasError('required')">
+                     Bill Value is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>E Way Bill Number</mat-label>
+                    <input matInput formControlName="eWayBill" >
+                    <mat-icon matSuffix>confirmation_number</mat-icon>
+                    <mat-error *ngIf="bookingForm.get('eWayBill').hasError('required')">
+                      Bill Number is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+
+                <div class="">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Booked By</mat-label>
+                    <input matInput formControlName="bookedBy" >
+                    <mat-icon matSuffix>bookmark</mat-icon>
+                    <mat-error *ngIf="bookingForm.get('bookedBy').hasError('required')">
+                      Booked By is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+
+                </div>
+
+                <hr/>
+
+                <div class="row">
+
+<div class="col-6">
+                    <div class="mt-3" [hidden]="!btnHide">
+                      <div class="example-button-row">
+                        <button mat-raised-button class="btn-resize" color="primary" [type]="submit" [disabled]="!bookingForm.valid"
+                           (click)="confirmAdd()">Save</button>
+                        <button mat-raised-button class="btn-resize" type="reset" color="warn" tabindex="-1">Cancel</button>
+                      </div>
+                </div>
+
+                  <div  class="mt-3" [hidden]="btnHide">
+                    <button mat-raised-button class="btn" color="primary" [type]="submit" [disabled]="!bookingForm.valid"
+                           (click)="confirmAdd()">Edit & Save</button>
+                  <button class="btn btn-primary btn-resize m-2">New</button>
+                  <button mat-raised-button class="btn-resize" color="warn" tabindex="-1">Delete</button>
+                </div>
+              </div>
+                <div class="col-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>Paid</mat-label>
+                    <input matInput  [readonly]="true"  formControlName="paid" >
+                     <i class="fas fa-rupee-sign" matSuffix></i>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-3">
+                  <mat-form-field class="example-full-width" appearance="outline">
+                    <mat-label>To Paid</mat-label>
+                    <input matInput  [readonly]="true"  formControlName="topay" >
+                     <i class="fas fa-rupee-sign" matSuffix></i>
+                  </mat-form-field>
+                </div>
+
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

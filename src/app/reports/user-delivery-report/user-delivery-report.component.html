@@ -1,0 +1,302 @@
+<section class="content">
+  <div class="content-block">
+        <div class="block-header" *ngFor="let breadscrum of breadscrums">
+              <!-- breadcrumb -->
+               <app-breadcrumb
+                [title]="breadscrum.title"
+                [items]="breadscrum.items"
+                [active_item]="breadscrum.active"
+              >
+              </app-breadcrumb>
+            </div>
+
+    <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="header row ">
+            <div class="col-10">
+              <h2 class="text-uppercase">USER DELIVERY REPORT</h2>
+            </div>
+
+            <!-- <div class="col-2 d-flex justify-content-end">
+              <button class="btn btn-primary p-3" routerLink="/admin/dashboard/menu">Back</button>
+            </div> -->
+          </div>
+
+          <div class="body">
+        <!-- <div class="row"> -->
+              <button class="btn btn-secondary btn-resize m-2" (click)="exelExport()">Excel</button>
+              <button class="btn btn-secondary btn-resize m-2" (click)="pdfExport()">PDF</button>
+              <!-- </div> -->
+              <br>
+              <br>
+              <div class="table-responsive">
+                <div class="materialTableHeader">
+                  <div class="row">
+                    <div class="col-8">
+                      <ul class="header-buttons-left ml-0">
+                        <li class="dropdown">
+
+                        </li>
+                        <li class="dropdown m-l-40">
+                          <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                          <input placeholder="Search" type="text" #filter class="browser-default search-field"
+                            aria-label="Search box">
+                        </li>
+
+
+
+                      </ul>
+                    </div>
+                    <div class="col-4">
+                      <ul class="header-buttons-left ml-0">
+                      <li>
+                        <div class="export-button m-l-100" matTooltip="REFRESH">
+                          <button mat-mini-fab color="primary" (click)="refresh()">
+                            <mat-icon class="col-white">refresh</mat-icon>
+                          </button>
+                        </div>
+                      </li>
+
+
+                      </ul>
+                    </div>
+
+                  </div>
+                </div>
+
+
+                <mat-table #table matTableExporter [dataSource]="dataSource" matSort class="mat-cell"
+                  #exporter="matTableExporter"  >
+                  <!-- Checkbox Column -->
+                  <ng-container matColumnDef="select">
+                    <mat-header-cell *matHeaderCellDef [ngClass]="'tbl-col-width-per-6'">
+                      <mat-checkbox (change)="$event ? masterToggle() : null"
+                        [checked]="selection.hasValue() && isAllSelected()"
+                        [indeterminate]="selection.hasValue() && !isAllSelected()" [ngClass]="'tbl-checkbox'">
+                      </mat-checkbox>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" [ngClass]="'tbl-col-width-per-6'">
+                      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                        [checked]="selection.isSelected(row)" [ngClass]="'tbl-checkbox'">
+                      </mat-checkbox>
+                    </mat-cell>
+                  </ng-container>
+
+
+
+
+                  <ng-container matColumnDef="sno">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">S No</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'sno')" placeholder="Search S.no" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.sno}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="lrNumber">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">lrNumber Number</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'lrNumber')" placeholder="Search Lr Number" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.lrNumber}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="noItems">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">No Items</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'noItems')" placeholder="Search No Items" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.noItems}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="ogpl">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Ogpl</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'ogpl')" placeholder="Search ogpl" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.ogpl}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="fromName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">From Name</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'fromName')" placeholder="Search From Name" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.fromName}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="fromNumber">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">From Number</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'fromNumber')" placeholder="Search From Number" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.fromNumber}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="toName">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">To Name</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'toName')" placeholder="Search To Name" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.toName}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="toNumber">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">To Number</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'toNumber')" placeholder="Search To Number" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.toNumber}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="deliveryBy">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Delivery By</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'deliveryBy')" placeholder="Search Delivery By" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.deliveryBy}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="deliveryDate">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Delivery Date</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'deliveryDate')" placeholder="Search Delivery Date" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.deliveryDate}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="unloadingCharges">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Unloading Charges</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'unloadingCharges')" placeholder="Search Unloading Charges" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.unloadingCharges}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="doorDeliveryCharges">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Door Delivery Charges</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'doorDeliveryCharges')" placeholder="Search doorDeliveryCharges" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.doorDeliveryCharges}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="demurrage">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Demurrage</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'demurrage')" placeholder="Search demurrage" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.demurrage}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="paid">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Paid</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'paid')" placeholder="Search paid" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.paid}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="toPay">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">To Pay</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'toPay')" placeholder="Search toPay" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.toPay}}</mat-cell>
+                  </ng-container>
+
+                  <ng-container matColumnDef="total">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Total</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'total')" placeholder="Search total" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.total}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="balanceAmount">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Balance Amount</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'balanceAmount')" placeholder="Search Balance Amount" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.balanceAmount}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="paymentType">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Payment Type</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'paymentType')" placeholder="Search paymentType" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.paymentType}}</mat-cell>
+                  </ng-container>
+                  <ng-container matColumnDef="balanceReceived">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">
+                      <mat-form-field class="table-search" appearance="standard">
+                        <mat-label class="text-dark">Balance Received</mat-label>
+                        <input matInput (keyup)="applyFilter($event,'balanceReceived')" placeholder="Search balanceReceived" #input>
+                    </mat-form-field>
+                    </mat-header-cell>
+                    <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                      {{row.balanceReceived}}</mat-cell>
+                  </ng-container>
+                  <!-- actions -->
+
+
+                  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                </mat-table>
+
+                <div *ngIf="!data" class="no-results"
+                  [style.display]="dataSource.renderedData.length == 0 ? '' : 'none'">
+                  No results
+                </div>
+                <mat-paginator #paginator [length]="dataSource.filteredData.length" [pageIndex]="0" [pageSize]="10"
+                  [pageSizeOptions]="[5, 10, 25]">
+                </mat-paginator>
+              </div>
+
+
+             </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

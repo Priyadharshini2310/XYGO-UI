@@ -1,0 +1,67 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header" *ngFor="let breadscrum of breadscrums">
+      <!-- breadcrumb -->
+      <app-breadcrumb
+        [title]="breadscrum.title"
+        [items]="breadscrum.items"
+        [active_item]="breadscrum.active"
+      >
+      </app-breadcrumb>
+    </div>
+
+ <!-- Menus -->
+
+    <div class="parcel-management row">
+      <h4 class="text-center m-b-20 text-decoration-underline">
+        PARCEL MANAGEMENT
+      </h4>
+
+        <div class="col-lg-2 col-sm-4 text-center" *ngFor="let pm of parcelManagement">
+          <button [routerLink]="pm.routePath" class="info-box7 l-bg-blue order-info-box7">
+            <div class="info-box7-block">
+              <h2 class="text-center row">
+                <i [ngClass]="[pm.icon]"></i>
+                <h6 class="">{{pm.menu}}</h6>
+              </h2>
+            </div>
+          </button>
+        </div>
+
+    </div>
+
+    <div class="book-2 row">
+      <h4 class="text-center m-b-20 text-decoration-underline">
+        ADMIN MANAGEMENT
+      </h4>
+      <div class="col-lg-2 col-sm-4 text-center"  *ngFor="let am of adminManagement">
+        <button [routerLink]="am.routePath" class="info-box7 l-bg-blue order-info-box7">
+          <div class="info-box7-block">
+            <h2 class="text-center row">
+              <i [ngClass]="[am.icon]"></i>
+              <h6 class="">{{am.menu}}</h6>
+            </h2>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="book-3 row">
+      <h4 class="text-center m-b-20 text-decoration-underline">
+        REPORT MANAGEMENT
+      </h4>
+      <div class="col-lg-2 col-sm-4 text-center"  *ngFor="let rm of reportManagement">
+        <button [routerLink]="rm.routePath" class="info-box7 l-bg-blue order-info-box7">
+          <div class="info-box7-block">
+            <h2 class="text-center row">
+              <i [ngClass]="[rm.icon]"></i>
+              <h6 class="">{{rm.menu}}</h6>
+            </h2>
+          </div>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>

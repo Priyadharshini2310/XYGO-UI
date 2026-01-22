@@ -1,0 +1,30 @@
+﻿/*
+ *  Document   : _buttons.scss
+ *  Author     : RedStar Template
+ *  Description: This scss file for button style classes
+ */
+.example-button-row button,
+.example-button-row a {
+  margin-right: 8px;
+}
+
+.btn-resize{
+height: 36px;
+width: 75px;
+background: #1e7ede;
+}
+
+.btn:focus,
+.btn.focus {
+  box-shadow: none;
+}
+
+.btn-space {
+  margin-right: 10px !important;
+}
+
+.refresh-btn{
+  flex:auto;
+  margin-left: 272%;
+
+}

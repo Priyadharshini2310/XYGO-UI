@@ -1,0 +1,367 @@
+<section class="content">
+    <div class="content-block">
+      <div class="block-header" *ngFor="let breadscrum of breadscrums">
+        <!-- breadcrumb -->
+        <app-breadcrumb
+          [title]="breadscrum.title"
+          [items]="breadscrum.items"
+          [active_item]="breadscrum.active"
+        >
+        </app-breadcrumb>
+      </div>
+
+      <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="header">
+              <h2 class="text-uppercase">Delivery</h2>
+            </div>
+
+            <div class="body">
+              <form class="register-form m-4" [formGroup]="deliveryForm" >
+                <div class="row">
+                  <div class="col-4">
+
+                    <div class="">
+
+                      <div class="lrForm row" [formGroup]="lrForm">
+                        <div class="col-8">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Type LR number</mat-label>
+                         <input type="text" matInput >
+                         <mat-icon matSuffix>confirmation_number</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('typelrno').hasError('required')">
+                          LR No is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-2 pt-1">
+                      <button class="btn btn-primary text-center py-2" matSuffix mat-button><mat-icon >search</mat-icon>Search</button>
+                    </div>
+                      <p>(Type LR no. Or Party Name And Search)</p>
+                    </div>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>From Name</mat-label>
+                        <input matInput formControlName="fromName" required>
+                        <mat-icon matSuffix>face</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('fromName').hasError('required')">
+                          From Name is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>From Phone Number</mat-label>
+                        <input matInput formControlName="fromPhoneNo" required>
+                        <mat-icon matSuffix>phone</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('fromPhoneNo').hasError('required')">
+                          Phone Number is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>To Name</mat-label>
+                        <input matInput formControlName="toName" required>
+                        <mat-icon matSuffix>face</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('toName').hasError('required')">
+                          To Name is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>To Phone Number</mat-label>
+                        <input matInput formControlName="toPhoneNumber" required>
+                        <mat-icon matSuffix>phone</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('toPhoneNumber').hasError('required')">
+                          To Phone Number is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="">
+                      <div class="lrForm" [formGroup]="lrForm">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>LR Number</mat-label>
+                          <input matInput formControlName="lrNumber" (change)="searchLR(lrForm)" required>
+                          <mat-icon matSuffix>confirmation_number</mat-icon>
+                        </mat-form-field>
+
+                      </div>
+
+
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>OGPL</mat-label>
+                        <input matInput formControlName="ogpl" required>
+                        <mat-icon matSuffix>confirmation_number</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('ogpl').hasError('required')">
+                          OGPL is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>No of items</mat-label>
+                        <input matInput formControlName="numberofitems" required>
+                        <mat-icon matSuffix>collections</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('numberofitems').hasError('required')">
+                          Items count is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div><br/><br/><br/>
+                    <button class="btn btn-primary btn-resize m-2">Deliver</button>
+                    <button class="btn btn-primary btn-resize m-2">Print</button>
+                    <!-- <button class="btn btn-primary btn-resize m-2">Back</button> -->
+
+
+
+                  </div>
+
+
+                  <div class="col-4">
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Vechile No</mat-label>
+                        <input matInput formControlName="vechileno" required>
+                        <mat-icon matSuffix>confirmation_number</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('vechileno').hasError('required')">
+                          Vechile No is required
+                        </mat-error>
+                      </mat-form-field>
+
+                    </div>
+
+                    <div class="">
+                      <mat-radio-group
+                      aria-labelledby="example-radio-group-label"
+                      class="example-radio-group"
+                      >
+                      <mat-radio-button class="example-radio-button" (change)="status(seaction)" disabled="true"
+                       *ngFor="let seaction of seactions" [value]="seaction" [checked]="seaction === radioChecked">
+                        {{seaction}}
+                      </mat-radio-button>
+                    </mat-radio-group>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>E Way Bill Number</mat-label>
+                        <input matInput formControlName="eWayBill" required>
+                        <mat-icon matSuffix>confirmation_number</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('eWayBill').hasError('required')">
+                          Bill Number is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+               <div class="">
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Delivery Date</mat-label>
+                      <input matInput formControlName="deliverydate" required>
+                      <mat-icon matSuffix>date_range</mat-icon>
+                      <mat-error *ngIf="deliveryForm.get('deliverydate').hasError('required')">
+                        Delivery Date is required
+                      </mat-error>
+                    </mat-form-field>
+                    </div>
+
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Paid</mat-label>
+                      <input matInput formControlName="paid" required>
+                      <mat-icon matSuffix>payment</mat-icon>
+                      <mat-error *ngIf="deliveryForm.get('paid').hasError('required')">
+                        Paid is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>To Pay</mat-label>
+                      <input matInput formControlName="topay" required>
+                      <mat-icon matSuffix>payment</mat-icon>
+                      <mat-error *ngIf="deliveryForm.get('topay').hasError('required')">
+                        To Pay is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Booking Discount</mat-label>
+                      <input matInput formControlName="bookingdiscount" required>
+                      <mat-icon matSuffix>bookmark</mat-icon>
+                      <mat-error *ngIf="deliveryForm.get('bookingdiscount').hasError('required')">
+                        Booking Discount is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                  <div class="">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Delivered By</mat-label>
+                      <input matInput formControlName="deliveredby"  required >
+                      <mat-icon matSuffix>local_shipping</mat-icon>
+                      <mat-error *ngIf="deliveryForm.get('deliveredby').hasError('required') ">
+                       Deliverd By is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                </div>
+
+                  </div>
+
+
+                  <div class="col-4">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Unloading Charges </mat-label>
+                      <input matInput formControlName="unloadingcharges" required>
+                      <i class="fas fa-rupee-sign" matSuffix></i>
+                      <mat-error *ngIf="deliveryForm.get('unloadingcharges').hasError('required')">
+                        Unloading Charges is required
+                      </mat-error>
+                    </mat-form-field>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Door Delivery Charges </mat-label>
+                        <input matInput formControlName="doordeliverycharges" required>
+                        <i class="fas fa-rupee-sign" matSuffix></i>
+                        <mat-error *ngIf="deliveryForm.get('doordeliverycharges').hasError('required')">
+                         Door Delivery Chages is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Demurrage </mat-label>
+                        <input matInput formControlName="demurrage" required>
+                        <mat-icon matSuffix>info</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('demurrage').hasError('required')">
+                          Demurrage  is required
+                        </mat-error>
+                      </mat-form-field>
+
+
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Delivery Discount </mat-label>
+                        <input matInput formControlName="deliverydiscount" required>
+                        <mat-icon matSuffix>bookmark</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('deliverydiscount').hasError('required')">
+                          Delivery Discount is required
+                        </mat-error>
+                      </mat-form-field>
+
+
+                    </div>
+
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>TOTAL</mat-label>
+                        <input matInput formControlName="total" required>
+                        <mat-icon matSuffix>list</mat-icon>
+                        <mat-error *ngIf="deliveryForm.get('total').hasError('required')">
+                          Total is required
+                        </mat-error>
+                      </mat-form-field>
+
+
+                    </div>
+                    <div class="">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Balance Amount</mat-label>
+                        <input matInput formControlName="balanceamount" required>
+                        <i class="fas fa-rupee-sign" matSuffix></i>
+                        <mat-error *ngIf="deliveryForm.get('balanceamount').hasError('required')">
+                          Balance Amount is required
+                        </mat-error>
+                      </mat-form-field>
+
+
+                    </div>
+
+                    <div class="row">
+                      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                        <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                          <mat-label>Select Pay Type</mat-label>
+                          <i class="fas fa-rupee-sign" matSuffix></i>
+                          <mat-select formControlName="paytype">
+
+                          </mat-select>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Amount</mat-label>
+                          <input matInput formControlName="paytype" required>
+                          <i class="fas fa-rupee-sign" matSuffix></i>
+                          <mat-error *ngIf="deliveryForm.get('paytype').hasError('required')">
+
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                    </div>
+
+
+                      <div class="">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Booking Comments</mat-label>
+                          <input matInput formControlName="bookingcomment" required>
+                          <mat-icon matSuffix>bookmark</mat-icon>
+                          <mat-error *ngIf="deliveryForm.get('bookingcomment').hasError('required')">
+                            Booking Comments is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+
+                      <div class="">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Delivery Comments</mat-label>
+                          <input matInput formControlName="deliverycomment" required>
+                   
+                          <mat-icon matSuffix> local_shipping </mat-icon>
+                          <mat-error *ngIf="deliveryForm.get('deliverycomment').hasError('required')">
+                            Delivery Comments is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+
+                      <div class="">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Refund</mat-label>
+                          <input matInput formControlName="refund" required>
+                          <i class="fas fa-rupee-sign" matSuffix></i>
+                          <mat-error *ngIf="deliveryForm.get('refund').hasError('required')">
+                            Refund is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+
+
+
+
+                  </div>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+

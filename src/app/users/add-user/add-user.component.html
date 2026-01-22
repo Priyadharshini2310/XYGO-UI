@@ -1,0 +1,123 @@
+<section class="content">
+    <div class="content-block">
+      <div class="block-header" *ngFor="let breadscrum of breadscrums">
+        <!-- breadcrumb -->
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+      <!-- Basic Validation -->
+      <div class="row clearfix">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div class="card">
+            <div class="header">
+              <h2>Add Users</h2>
+            </div>
+            <div class="body">
+              <form class="register-form m-4" [formGroup]="addUser" (ngSubmit)="onRegister()">
+                <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Users Name</mat-label>
+                      <input matInput formControlName="name" required>
+                      <mat-icon matSuffix>face</mat-icon>
+                      <mat-error *ngIf="addUser.get('name').hasError('required')">
+                        User Name is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+
+                    <mat-form-field class="example-full-width mb-3" appearance="outline">
+                      <mat-label>Password</mat-label>
+                      <input matInput formControlName="password" type="password" required>
+                      <mat-error *ngIf="addUser.get('password').hasError('required')">
+                        password is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                     <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Mobile Number</mat-label>
+                      <input matInput formControlName="phonenumber" placeholder="Registered mobile number" required>
+                      <mat-icon matSuffix>email</mat-icon>
+                      <mat-error *ngIf="addUser.get('phonenumber').hasError('required') || addUser.get('phonenumber').touched">
+                        Please enter a valid email address
+                      </mat-error>
+                    </mat-form-field>
+                    </div>
+                  <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                   <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Email</mat-label>
+                      <input matInput formControlName="email" placeholder="Registered Email" required>
+                      <mat-icon matSuffix>email</mat-icon>
+                      <mat-error *ngIf="addUser.get('email').hasError('required') || addUser.get('email').touched">
+                        Please enter a valid email address
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <!-- <div class="row">
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                    <mat-form-field class="example-full-width" appearance="outline">
+                      <mat-label>Current Location</mat-label>
+                      <mat-select formControlName="location" required>
+                        <mat-option [value]="'India'">
+                          India
+                        </mat-option>
+                        <mat-option [value]="'Algeria'">
+                          Algeria
+                        </mat-option>
+                        <mat-option [value]="'Brazil'">
+                          Brazil
+                        </mat-option>
+                        <mat-option [value]="'Poland'">
+                          Poland
+                        </mat-option>
+                        <mat-option [value]="'Sri Lanka'">
+                          Sri Lanka
+                        </mat-option>
+                        <mat-option [value]="'Thailand'">
+                          Thailand
+                        </mat-option>
+                        <mat-option [value]="'Japan'">
+                          Japan
+                        </mat-option>
+                      </mat-select>
+                      <mat-icon matSuffix>flag</mat-icon>
+                      <mat-error *ngIf="addUser.get('location').hasError('required')">
+                        Country is required
+                      </mat-error>
+                    </mat-form-field>
+                  </div>
+                </div> -->
+
+                <div class="row">
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                    <mat-checkbox class="example-margin" formControlName="termcondition">
+                      The above informations are well checked.
+                    </mat-checkbox>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-2">
+                    <br/>
+                    <button class="btn-space" mat-raised-button color="primary"
+                     type="submit" [disabled]="!addUser.valid">Submit</button>
+                    <button type="reset" mat-button>Cancel</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- #END# Basic Validation -->
+    </div>
+  </section>
+
+
+  <!-- [disabled]="!addUser.valid" -->

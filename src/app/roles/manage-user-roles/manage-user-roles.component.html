@@ -1,0 +1,65 @@
+<section class="content">
+  <div class="content-block">
+    <div class="block-header" *ngFor="let breadscrum of breadscrums">
+      <!-- breadcrumb -->
+      <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+      </app-breadcrumb>
+    </div>
+    <!-- Basic Validation -->
+    <div class="row clearfix">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card">
+          <div class="header">
+            <h2>Manage User Roles</h2>
+          </div>
+          <div class="body">
+
+            <form class="register-form m-4" [formGroup]="selectRole" >
+
+                <div class="Header">  <!-- materialTableHeader -->
+                  <div class="row">
+                    <div class="col-8">
+                        <mat-form-field class="example-full-width mb-3 " appearance="fill">
+                          <mat-label>Select Role</mat-label>
+                          <mat-icon matSuffix>flag</mat-icon>
+                          <mat-select formControlName="role">
+
+                            <mat-option *ngFor="let role of roles" (click)="onSelectRole(role)"
+                              [value]="role.roleName">
+                              {{role.roleName}}
+
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-4 px-5 pt-1">
+                      <div class="role-name d-flex justify-content-end" style="
+                      font-size: 30px;
+                      color: black;
+                      font-family: ui-sans-serif;
+                  ">
+                        {{selectRole.value.role}}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <br/>
+                <dual-list [sort]="keepSorted" [source]="source" [key]="key" [display]="display" [filter]="filter"
+                [destination]="confirmed" height="300px" [format]="format" [disabled]="disabled">
+                </dual-list>
+                <br/>
+                <div class="example-button-row">
+                  <button mat-raised-button color="primary"
+                    [mat-dialog-close]="1" (click)="mapRole()">save</button>
+                </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- #END# Basic Validation -->
+  </div>
+</section>
+
+

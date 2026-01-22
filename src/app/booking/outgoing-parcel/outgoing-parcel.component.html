@@ -1,0 +1,320 @@
+<section class="content">
+    <div class="content-block">
+        <div class="block-header" *ngFor="let breadscrum of breadscrums">
+            <!-- breadcrumb -->
+            <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+            </app-breadcrumb>
+        </div>
+
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="card">
+                  <div class="header row ">
+                    <div class="col-7">
+                    <h2 class="text-uppercase">OUTGOING PARCEL</h2>
+                    </div>
+
+                    <div class="col-5 d-flex justify-content-end">
+                      <form class="parcel-booking-form row m-4" [formGroup]="ogplForm" >
+                        <div class="col-9 d-flex justify-content-end">
+                      <mat-form-field class="example-full-width mb-0" appearance="outline">
+                        <mat-label>OGPL Number</mat-label>
+                        <input matInput placeholder="Type OGPL Number to Search" formControlName="ogplNumber" (change)="searchOGPL(ogplForm)" >
+                        <mat-icon matSuffix>search</mat-icon>
+                      </mat-form-field>
+                        </div>
+                        <div class="col-3 d-flex justify-content-end">
+                        <button class="btn btn-primary btn-resize mt-3">Search</button>
+                        </div>
+
+                      </form>
+                    </div>
+                  </div>
+
+                    <div class="body">
+                        <form class="register-form m-4" [formGroup]="outGoingForm">
+                            <div class="row">
+                                <div class="col-4">
+                                        <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                            <mat-label>Slect From Locations</mat-label>
+                                            <mat-icon matSuffix>location_on</mat-icon>
+                                            <mat-select formControlName="fromLocation">
+                                                <mat-option *ngFor="let fromLocation of locations"
+                                                    (click)="onSelectFromLocation(fromLocation)" [value]="fromLocation.location">
+                                                    {{fromLocation.location}}
+
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+
+                                </div>
+
+                                <div class="col-4">
+
+                                        <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                            <mat-label>Slect To Locations</mat-label>
+                                            <mat-icon matSuffix>location_on</mat-icon>
+                                            <mat-select formControlName="toLocations">
+                                                <mat-option *ngFor="let toLocation of locations"
+                                                    (click)="onSelectToLocation(toLocation)" [value]="toLocation.location">
+                                                    {{toLocation.location}}
+
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+
+                                </div>
+                                <div class="col-4 pt-3">
+                                  <button mat-raised-button class="btn-resize" type="button" color="primary"
+                                  (click)="import()">Import</button>
+                                </div>
+
+                                <div class="col-4 pt-5">
+                                  <button class="btn btn-secondary btn-resize m-2" (click)="exelExport()">
+                                    Excel
+                                  </button>
+                                  <button class="btn btn-secondary btn-resize m-2" (click)="pdfExport()">
+                                    PDF
+                                  </button>
+                                </div>
+
+                                        <div class="col-4">
+                                            <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                                <mat-label>Delivery By</mat-label>
+                                                <mat-icon matSuffix>format_list_numbered</mat-icon>
+                                                <mat-select formControlName="deliveryBy">
+                                                    <mat-option *ngFor="let class of classes"
+                                                        [value]="class">
+                                                        {{class}}
+
+                                                    </mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+
+
+                                        </div>
+
+
+
+                                <div class="col-4">
+
+                                    <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                        <mat-label>Vehicle No</mat-label>
+                                        <mat-icon matSuffix>local_shipping</mat-icon>
+                                        <mat-select formControlName="vehicleNo">
+                                            <mat-option *ngFor="let vehicleNo of vehicleNos"
+                                                 [value]="vehicleNo.vehicle">
+                                                {{vehicleNo.vehicle}}
+
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+
+                            </div>
+
+                            <!-- //-----------second row----------------// -->
+
+                            <div class="row">
+                                <div class="card card-default">
+                                  <div class="table-responsive mt-2">
+                                    <div class="materialTableHeader">
+                                      <div class="row">
+                                        <div class="col-8">
+                                          <ul class="header-buttons-left ml-0">
+                                            <li class="dropdown">
+                                              <h2>
+                                                <strong>Booked List</strong></h2>
+                                            </li>
+                                            <li class="dropdown m-l-40">
+                                              <label for="search-input"><i class="material-icons search-icon">search</i></label>
+                                              <input placeholder="Search" type="text" #filter class="browser-default search-field"
+                                                aria-label="Search box">
+                                            </li>
+
+
+                                            <li>
+                                              <div class="export-button m-l-10" [hidden]=!selection.hasValue() >
+                                                <button mat-mini-fab color="primary" type="button" (click)="addSelectedRows()">
+                                                  Add
+                                                </button>
+                                              </div>
+                                            </li>
+                                          </ul>
+                                        </div>
+
+                                      </div>
+                                    </div>
+                                    <mat-table  #table
+                                    matTableExporter
+                                    [dataSource]="dataSource"
+                                    matSort
+                                    class="mat-cell"
+                                    #exporter="matTableExporter">
+                                      <!-- Checkbox Column -->
+                                      <ng-container matColumnDef="select">
+                                        <mat-header-cell *matHeaderCellDef [ngClass]="'tbl-col-width-per-6'">
+                                          <mat-checkbox (change)="$event ? masterToggle() : null"
+                                            [checked]="selection.hasValue() && isAllSelected()"
+                                            [indeterminate]="selection.hasValue() && !isAllSelected()" [ngClass]="'tbl-checkbox'">
+                                          </mat-checkbox>
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let row" [ngClass]="'tbl-col-width-per-6'">
+                                          <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                                            [checked]="selection.isSelected(row)" [ngClass]="'tbl-checkbox'">
+                                          </mat-checkbox>
+                                        </mat-cell>
+                                      </ng-container>
+
+
+
+                                      <ng-container matColumnDef="lrNumber">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">Lr Number</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.lrNumber}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="toName">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">To Name</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.toName}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="items">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">No of Items</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.items}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="remark">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">Remark</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.remark}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="paid">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">Paid</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.paid}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="topay">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">To Pay</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.topay}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="bookedDate">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">Booked Date</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.bookedDate}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="tophone">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">To Phone</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.tophone}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="ewaybillnumber">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">E Way Bill Number</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.ewaybillnumber}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="ogplNo">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">OGPL No</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.ogplNo}}</mat-cell>
+                                      </ng-container>
+
+                                      <ng-container matColumnDef="connectionPoint">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header style="justify-content: center;">Connection Point</mat-header-cell>
+                                        <mat-cell *matCellDef="let row" (contextmenu)="onContextMenu($event, row)" style="justify-content: center;">
+                                          {{row.connectionPoint}}</mat-cell>
+                                      </ng-container>
+
+                                      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                                      <mat-row
+                                      *matRowDef="let row; columns: displayedColumns"
+                                    ></mat-row>
+                                    </mat-table>
+
+                                    <div *ngIf="!data" class="no-results"
+                                      [style.display]="data == 0 ? '' : 'none'">
+                                      No results
+                                    </div>
+                                    <mat-paginator #paginator [length]="dataSource.filteredData.length" [pageIndex]="0" [pageSize]="10"
+                                      [pageSizeOptions]="[5, 10, 25]">
+                                    </mat-paginator>
+                                  </div>
+                                </div>
+                            </div>
+                              <br>
+                               <br>
+
+
+
+                            <!-- //-----------third row----------------// -->
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="">
+                                        <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                            <mat-label>Driver</mat-label>
+                                            <mat-icon matSuffix>drive_eta</mat-icon>
+                                            <mat-select formControlName="driver">
+                                                <mat-option *ngFor="let driver of drivers"
+                                                    [value]="driver.driverName">
+                                                    {{driver.driverName}}
+
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="">
+                                        <mat-form-field class="example-full-width mb-3 " appearance="outline">
+                                            <mat-label>Load Incharge</mat-label>
+                                            <mat-icon matSuffix>perm_identity</mat-icon>
+                                            <mat-select formControlName="loadIncharge">
+                                                <mat-option *ngFor="let loadIncharge of loadIncharges"
+                                                    [value]="loadIncharge.name">
+                                                    {{loadIncharge.name}}
+
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-4">
+                                    <div class="">
+                                        <mat-form-field class="example-full-width" appearance="outline">
+                                            <mat-label>Prepared By</mat-label>
+                                            <input matInput formControlName="preparedBy" required>
+                                            <mat-icon matSuffix>person</mat-icon>
+                                            <mat-error>
+
+                                            </mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Details</mat-label>
+                                    <textarea formControlName="details"  matInput></textarea>
+                                  </mat-form-field>
+                            </div>
+                            <button mat-raised-button class="btn-resize mx-2" color="primary" [type]="submit" [disabled]="!outGoingForm.valid"
+                            (click)="confirmAdd()">Save</button>
+                   <button mat-raised-button class="btn-resize" type="reset" color="warn" tabindex="-1">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

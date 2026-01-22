@@ -1,0 +1,161 @@
+<div class="login">
+  <div [hidden]="hideVerification">
+  <div class="verification-area"></div>
+  <div class="opt-verification-card-area px-5" [hidden]="hideOtpVerify">
+    <div class="card opt-verification-card p-3">
+      <h2 class="terms-head mb-2">Terms and Conditions </h2>
+<h6 class="terms-update mb-4">Last updated Jan 9, 2023</h6>
+<p class="terms">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vestibulum commodo lorem eget tincidunt. Curabitur imperdiet commodo risus sed commodo.
+Nullam auctor pellentesque pretium. Mauris blandit est sit amet odio tempus, sit amet viverra ipsum finibus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec bibendum congue ipsum quis ullamcorper. Ut risus lacus, faucibus sit amet cursus vitae, tristique id sapien.
+Vestibulum leo justo, mollis euismod nunc eget, feugiat vulputate enim.
+Suspendisse consectetur ac odio rhoncus commodo. In hac habitasse platea d habitasse platea dictumst.
+</p>
+
+<form class="validate-form row" [formGroup]="otpForm" (ngSubmit)="otpVerification()">
+
+  <section class="example-section">
+    <mat-checkbox class="example-margin" formControlName="accept">Check here to indicate that you have read and agree to the terms of ours</mat-checkbox>
+  </section>
+
+    <div class="col-xl-5 col-lg-5 col-md-9 col-sm-9 mb-2">
+      <mat-form-field class="example-full-width" appearance="fill">
+        <mat-label>OTP</mat-label>
+        <input matInput formControlName="otp" placeholder="_ _ _ _ _ _" />
+      </mat-form-field>
+    </div>
+    <div class="col-xl-5 col-lg-5 col-md-3 col-sm-3 pt-4 mb-2">
+      <a class="txt-resend" (click)="resendOtp()">
+        Resend OTP
+        <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+      </a>
+    </div>
+
+      <div class="d-flex justify-content-end">
+        <button mat-raised-button color="primary" [class.auth-spinner]="loading" [disabled]="loading"
+        class="" [disabled]="!otpForm.valid " type="submit">Submit</button>
+      </div>
+
+  </form>
+
+    </div>
+  </div>
+  <div class="set-password-card-area px-5" [hidden]="hideSetPassword">
+    <div class="card set-password-card p-3">
+      <h2 class="terms-head mb-5">Set Password </h2>
+
+<form class="validate-form row" [formGroup]="setPasswordForm" (ngSubmit)="setPassword()">
+    <div class="col-xl-12col-lg-12 col-md-12 col-sm-12 mb-3">
+      <mat-form-field class="example-full-width" appearance="fill">
+        <mat-label>user name</mat-label>
+        <input matInput formControlName="username" />
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="error" class="error mb-0">{{error}}</div>
+    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+      <mat-form-field class="example-full-width" appearance="fill">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-3">
+      <mat-form-field class="example-full-width" appearance="fill">
+        <mat-label>Confirm Password</mat-label>
+        <input matInput formControlName="confirmPassword" />
+      </mat-form-field>
+    </div>
+      <div class="d-flex justify-content-end">
+        <button mat-raised-button color="primary" [class.auth-spinner]="loading" [disabled]="loading"
+        class="" [disabled]="!otpForm.valid " type="submit">Submit</button>
+      </div>
+
+  </form>
+
+    </div>
+  </div>
+</div>
+
+<div>
+<div class="container login-area">
+<div class="login-reg-panel">
+<img  class="xygo-splash" src="../../../assets/images/xygo.gif" style=" width:297; height:220"/>
+
+<h1 class="login-title">XYGO APP</h1>
+<h6 class="login-title1">{{appVersion}}</h6>
+<form class="validate-form" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+<div class="white-panel right-log">
+<div class="register-show show-log-panel">
+
+  <h3>LOGIN</h3>
+<br/>
+    <div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+      <input class="input100"  formControlName="username" placeholder="User name" />
+      <span class="focus-input100"></span>
+      <span class="symbol-input100">
+        <i class="fa fa-user" aria-hidden="true"></i>
+      </span>
+    </div>
+
+    <div class="wrap-input100 validate-input" data-validate = "Password is required">
+      <input class="input100"   [type]="hide ? 'password' : 'text'" formControlName="password" placeholder="Password"/>
+      <span class="focus-input100"></span>
+      <span class="symbol-input100">
+        <i class="fa fa-lock" ></i>
+      </span>
+      <span class="d-flex " style="float:right; margin-top:-33px; margin-right:5px;">
+        <a class="show-pwd-icon" href="#" onClick="return false;" matSuffix (click)="hide = !hide"
+                [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+              </a>
+      </span>
+    </div>
+    <br/>
+    <div class="container-login100-form-btn">
+    <div *ngIf="error" class="error-alert alert-danger mt-3 mb-0">{{error}}</div>
+      <button mat-raised-button color="primary" [class.auth-spinner]="loading" [disabled]="loading"
+      class="login100-form-btn" [disabled]="!authForm.valid " type="submit">Login</button>
+    </div>
+  <br/>
+    <div class="text-center p-t-12">
+      <span class="txt1">
+        Forgot
+      </span>
+      <a class="txt2" routerLink="/authentication/forgot-password">
+        Username / Password?
+      </a>
+    </div>
+
+    <div class="text-center p-t-136">
+      <a class="txt2" routerLink="/authentication/signup">
+        Create your Account
+        <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div *ngIf="loading" class="tbl-spinner">
+      <mat-progress-spinner color="accent" [diameter]="60" mode="indeterminate">
+      </mat-progress-spinner>
+    </div>
+</div>
+</div>
+</form>
+
+<!-- <div class="overtruck">
+  	<img src="../../../assets/images/truck.png" width="250" height="155">
+  </div>
+  <div class="overship">
+    <img src="../../../assets/images/ship.png" width="420" height="265">
+          </div> -->
+
+</div>
+</div>
+</div>
+
+</div>
+<div class="form-bottom">
+  <p class="link " >
+       A  PRODUCT OF
+        <a href="https://xyloinc.com" target="_blank"> XYLOINC</a>
+   </p>
+</div>

@@ -1,0 +1,125 @@
+<div class="auth-container">
+
+  <div [hidden]="hide">
+    <div class="message-area"></div>
+    <div class="message-card-area px-5">
+      <div class="card message-card text-center p-5">
+        <h1 class={{statusClass}}>{{status}}</h1>
+        <br/>
+  <h4 class="terms-update mb-4">
+   {{message}}
+    <br/>
+    <br/>
+    <b>{{refEmail}}</b>
+  </h4>
+
+  <div class="example-button-row">
+    <button mat-raised-button color="primary"
+       routerLink="/">OK</button>
+  </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row auth-main pt-3">
+    <div class="col-sm-12 auth-form-section">
+      <div class="form-section">
+        <div class="auth-wrapper">
+          <div class="row clearfix">
+              <div class="card container-reg">
+                <div class="head pt-3">
+                  <h2 class="welcome-msg"> Register </h2>
+                  <p class="auth-signup-text text-muted">Enter details to create your account</p>
+                </div>
+                <div class="body">
+                  <form class="validate-form" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Firt Name</mat-label>
+                          <input class="reg-input" matInput formControlName="firstName" required>
+                          <mat-icon matSuffix>face</mat-icon>
+                          <mat-error *ngIf="authForm.get('firstName').hasError('required')">
+                            First name is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-2">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Last Name</mat-label>
+                          <input class="reg-input" matInput formControlName="lastName" required>
+                          <mat-icon matSuffix>face</mat-icon>
+                          <mat-error *ngIf="authForm.get('lastName').hasError('required')">
+                            Last name is required
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-xl-12col-lg-12 col-md-12 col-sm-12 mb-2">
+                        <mat-form-field class="example-full-width" appearance="outline">
+                          <mat-label>Email</mat-label>
+                          <input class="reg-input" matInput formControlName="email" required>
+                          <mat-icon matSuffix>mail</mat-icon>
+                          <mat-error *ngIf="authForm.get('email').hasError('required') || authForm.get('email').touched">
+                            Please enter a valid email address
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="col-xl-12col-lg-12 col-md-12 col-sm-12 mb-2">
+                      <mat-form-field class="example-full-width" appearance="outline">
+                        <mat-label>Phone Number</mat-label>
+                        <input class="reg-input" matInput formControlName="mobile" required>
+                        <mat-icon matSuffix>phone</mat-icon>
+                        <mat-error *ngIf="authForm.get('mobile').hasError('required')">
+                         Number is required
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="flex-sb-m w-full  p-b-20">
+                      <div>
+                        <span>Already Registered? <a routerLink="/authentication/signin">
+                            Login
+                          </a></span>
+                      </div>
+                    </div>
+                    <div class="container-auth-form-btn">
+                      <button mat-flat-button color="primary" class="auth-form-btn" [disabled]="!authForm.valid " type="submit">
+                        Register
+                      </button>
+                    </div>
+                  </form>
+                  <h6 class="social-login-title">OR</h6>
+                  <ul class="list-unstyled social-icon mb-0 mt-3">
+                    <li class="list-inline-item"><a href="javascript:void(0)" class="rounded">
+                        <i class="fab fa-google"></i>
+                      </a></li>
+                    <li class="list-inline-item"><a href="javascript:void(0)" class="rounded flex-c-m">
+                        <i class="fab fa-facebook-f"></i>
+                      </a></li>
+                    <li class="list-inline-item"><a href="javascript:void(0)" class="rounded">
+                        <i class="fab fa-twitter"></i>
+                      </a></li>
+                    <li class="list-inline-item"><a href="javascript:void(0)" class="rounded">
+                        <i class="fab fa-linkedin-in"></i>
+                      </a></li>
+                      <div class="form-bottom">
+                        <p class="link ">
+                             A PRODUCT OF&nbsp;
+                              <a class="link " href="https://xyloinc.com" class="external"> XYLOINC</a>
+                         </p>
+          </div>
+                  </ul>
+                </div>
+              </div>
+          </div>
+          </div>
+        </div>
+                </div>
+              </div>
+            </div>
+
+
+
+
